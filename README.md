@@ -1,5 +1,7 @@
 # Structured Initialization for Vision Transformers
-### [Project Page](https://osiriszjq.github.io/structured_initialization) | [Paper](https://arxiv.org/abs/2505.19985)
+## NeurIPS 2025 Official Implementation
+
+### [Proceedings](https://proceedings.neurips.cc/paper_files/paper/2025/hash/bfb18774dec57e4cbb45f230c0b6bc80-Abstract-Conference.html) | [Project Page](https://osiriszjq.github.io/structured_initialization) | [arXiv](https://arxiv.org/abs/2505.19985)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 
@@ -13,7 +15,7 @@ This is the official implementation of the paper "Structured Initialization for 
 
 ## Code overview
 
-Our code is based on the `timm` framework, which can be download from [here](http://github.com/rwightman/pytorch-image-models). We test our code on v1.0.22, but it should also work on other versions.
+Our code is based on the `timm` framework, which can be downloaded from [here](http://github.com/rwightman/pytorch-image-models). We test our code on v1.0.22, but it should also work on other versions.
 
 The implementation of our method can be found in `vision_transformer.py`, which is in [this commit](https://github.com/osiriszjq/structured_initialization/commit/7cd02f1a12d1d40a5cc4a589dff2bd46c62f5a2c).
 
@@ -110,10 +112,16 @@ You need to set `[/path/to/your/data/folder]` and choose the dataset you want to
 
 ## Citation
 ```
-@article{zheng2025structured,
-  title={Structured Initialization for Vision Transformers},
-  author={Zheng, Jianqiao and Li, Xueqian and Saratchandran, Hemanth and Lucey, Simon},
-  journal={arXiv preprint arXiv:2505.19985},
-  year={2025}
+@inproceedings{NEURIPS2025_bfb18774,
+ author = {Zheng, Jianqiao and Li, Xueqian and Saratchandran, Hemanth and Lucey, Simon},
+ booktitle = {Advances in Neural Information Processing Systems},
+ doi = {10.52202/085713-4413},
+ editor = {D. Belgrave and C. Zhang and H. Lin and R. Pascanu and P. Koniusz and M. Ghassemi and N. Chen},
+ pages = {132486--132511},
+ publisher = {Curran Associates, Inc.},
+ title = {Structured Initialization for Vision Transformers},
+ url = {https://proceedings.neurips.cc/paper_files/paper/2025/file/bfb18774dec57e4cbb45f230c0b6bc80-Paper-Conference.pdf},
+ volume = {38, Main Conference},
+ year = {2025}
 }
 ```
