@@ -2,8 +2,6 @@
 ## NeurIPS 2025 Official Implementation
 
 ### [Proceedings](https://proceedings.neurips.cc/paper_files/paper/2025/hash/bfb18774dec57e4cbb45f230c0b6bc80-Abstract-Conference.html) | [arXiv](https://arxiv.org/abs/2505.19985)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-
 
 [Jianqiao Zheng](https://github.com/osiriszjq/),
 [Xueqian Li](https://lilac-lee.github.io/),
@@ -14,6 +12,8 @@ The University of Adelaide
 This is the official implementation of the paper "Structured Initialization for Vision Transformers", which has been accepted to NeurIPS 2025.
 
 ## Code overview
+
+The upstream `timm` code included in this repository retains its original [Apache-2.0 license](pytorch-image-models-1.0.22/LICENSE).
 
 Our code is based on the `timm` framework, which can be downloaded from [here](http://github.com/rwightman/pytorch-image-models). We test our code on v1.0.22, but it should also work on other versions.
 
