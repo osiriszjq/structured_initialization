@@ -1,7 +1,7 @@
 # Structured Initialization for Vision Transformers
 ## NeurIPS 2025 Official Implementation
 
-### [Proceedings](https://proceedings.neurips.cc/paper_files/paper/2025/hash/bfb18774dec57e4cbb45f230c0b6bc80-Abstract-Conference.html) | [Project Page](https://osiriszjq.github.io/structured_initialization) | [arXiv](https://arxiv.org/abs/2505.19985)
+### [Proceedings](https://proceedings.neurips.cc/paper_files/paper/2025/hash/bfb18774dec57e4cbb45f230c0b6bc80-Abstract-Conference.html) | [arXiv](https://arxiv.org/abs/2505.19985)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 
