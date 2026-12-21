@@ -70,17 +70,20 @@ You can replace `[initialization/method]` with `default`, `mimetic` or `impulse`
 
 ### Small Datasets
 
-```
-torchrun --nproc_per_node=8 train.py [/path/to/your/data/folder]
-    --dataset torch/[dataset/name]
+*Update: The recommended small-dataset configuration has been updated to facilitate reproduction of the reported results. The original release is preserved under tag `v1.0-neurips2025`.*
+
+```bash
+args=(
+    --data-dir ./data
+    --dataset torch/CIFAR100
     --dataset-download
     --input-size 3 224 224
     --mean 0.485 0.456 0.406
     --std 0.229 0.224 0.225
     --seed 0
-    --num-classes [num/classes]
+    --num-classes 100
     --model vit_tiny_patch16_224
-    --model-kwargs img_size=224 weight_init=skip post_weight_init=[initialization/method]
+    --model-kwargs img_size=224 post_weight_init=impulse pe_scale_mode=forward
     --model-ema-decay 0.9999 
     -j 10
     -b 64
@@ -105,9 +108,11 @@ torchrun --nproc_per_node=8 train.py [/path/to/your/data/folder]
     --drop-path 0.1
     --crop-pct 0.875
     --pin-mem
+)
+torchrun --nproc_per_node=8 train.py "${args[@]}"
 ```
 
-You need to set `[/path/to/your/data/folder]` and choose the dataset you want to replace `[dataset/name]`, like `torch/CIFAR10`. Remember to set `[num/classes]`. You can replace `[initialization/method]` with `default`, `mimetic` or `impulse`.
+Adjust `--data-dir`, `--dataset` and `--num-classes` for other datasets. You can replace `post_weight_init=impulse` with `post_weight_init=default` or `post_weight_init=mimetic`.
 
 
 ## Citation

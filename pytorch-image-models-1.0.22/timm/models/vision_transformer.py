@@ -535,6 +535,7 @@ class VisionTransformer(nn.Module):
             mlp_layer: Type[nn.Module] = Mlp,
             device=None,
             dtype=None,
+            pe_scale_mode: Literal['init', 'forward'] = 'init',
     ) -> None:
         """
         Args:
@@ -560,6 +561,7 @@ class VisionTransformer(nn.Module):
             attn_drop_rate: Attention dropout rate.
             drop_path_rate: Stochastic depth rate.
             weight_init: Weight initialization scheme.
+            pe_scale_mode: When to apply the Impulse positional embedding scale.
             fix_init: Apply weight initialization fix (scaling w/ layer index).
             embed_layer: Patch embedding layer.
             embed_norm_layer: Normalization layer to use / override in patch embed module.
@@ -678,11 +680,15 @@ class VisionTransformer(nn.Module):
         self.embed_dim = embed_dim
         self.depth = depth
         self.attn_size = [(img_size//patch_size),(img_size//patch_size)]
+        if pe_scale_mode not in ('init', 'forward'):
+            raise ValueError(f'Invalid pe_scale_mode: {pe_scale_mode}')
+        self.pe_scale_mode = pe_scale_mode
         self.post_init_weights(post_weight_init)
 
 
     # JQ: add post initialization
     def post_init_weights(self, mode: str = '') -> None:
+        self.pos_embed_scale = 1.0
         if mode[:7] == 'default': # JQ: default init but match the norm to mimetic
             norm_p, norm_q, norm_v = 1.0, 1.0, 1.0
             if len(mode) > 7:
@@ -722,11 +728,14 @@ class VisionTransformer(nn.Module):
                 norm_q = float(b)
                 norm_v = float(c)
             head_dim = self.embed_dim // self.num_heads
-            self.pos_embed.data = self.pos_embed.data * norm_p
-            if self.no_embed_class:
-                pe = self.pos_embed.squeeze().detach().cpu()
+            pe = self.pos_embed.detach() * norm_p
+            if self.pe_scale_mode == 'forward':
+                self.pos_embed_scale = norm_p
             else:
-                pe = self.pos_embed.squeeze().detach().cpu()[1:]
+                self.pos_embed.data = pe
+            pe = pe.squeeze().cpu()
+            if not self.no_embed_class:
+                pe = pe[1:]
             for i in range(self.depth):
                 Q, K = impulse_init(self.num_heads,self.attn_size,head_dim,spatial_pe=pe)
                 for h in range(self.num_heads):
@@ -882,6 +891,9 @@ class VisionTransformer(nn.Module):
             x = x.view(B, -1, C)
         else:
             pos_embed = self.pos_embed
+
+        if self.pos_embed_scale != 1.0:
+            pos_embed = pos_embed * self.pos_embed_scale
 
         to_cat = []
         if self.cls_token is not None:
