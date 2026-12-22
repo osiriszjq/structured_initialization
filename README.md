@@ -1,31 +1,41 @@
-# Structured Initialization for Vision Transformers
-## NeurIPS 2025 Official Implementation
+<h1 align="center">Structured Initialization for Vision Transformers</h1>
 
-### [Proceedings](https://proceedings.neurips.cc/paper_files/paper/2025/hash/bfb18774dec57e4cbb45f230c0b6bc80-Abstract-Conference.html) | [arXiv](https://arxiv.org/abs/2505.19985)
+<p align="center">
+  <a href="https://github.com/osiriszjq/">Jianqiao Zheng</a> ·
+  <a href="https://lilac-lee.github.io/">Xueqian Li</a> ·
+  <a href="https://scholar.google.com/citations?user=2pBBnegAAAAJ&amp;hl=en">Hemanth Saratchandran</a> ·
+  <a href="https://www.adelaide.edu.au/directory/simon.lucey">Simon Lucey</a><br>
+  Australian Institute for Machine Learning, The University of Adelaide
+</p>
 
-[Jianqiao Zheng](https://github.com/osiriszjq/),
-[Xueqian Li](https://lilac-lee.github.io/),
-[Hemanth Saratchandran](https://scholar.google.com/citations?user=2pBBnegAAAAJ&hl=en),
-[Simon Lucey](https://www.adelaide.edu.au/directory/simon.lucey)<br>
-The University of Adelaide
+<p align="center">
+  <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/bfb18774dec57e4cbb45f230c0b6bc80-Abstract-Conference.html"><img src="https://img.shields.io/badge/NeurIPS-2025-68499E?style=flat" alt="NeurIPS 2025 proceedings"></a>
+  <a href="https://arxiv.org/abs/2505.19985"><img src="https://img.shields.io/badge/arXiv-2505.19985-B31B1B?style=flat" alt="arXiv 2505.19985"></a>
+  <a href="https://github.com/osiriszjq/structured_initialization/commit/7cd02f1a12d1d40a5cc4a589dff2bd46c62f5a2c"><img src="https://img.shields.io/badge/timm-Code%20diff-176EB0?style=flat" alt="View changes to timm"></a>
+</p>
 
-This is the official implementation of the paper "Structured Initialization for Vision Transformers", which has been accepted to NeurIPS 2025.
+**Structured initialization gives a ViT a convolutional starting point.** Each head gets a target spatial offset, such as one patch to the right. We solve for query and key weights that approximate these impulse filters, then let attention adapt during training.
 
-## Code overview
+<p align="center">
+  <a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/bfb18774dec57e4cbb45f230c0b6bc80-Paper-Conference.pdf#page=2"><img src="assets/structured-initialization.png" width="764" alt="Left, sampling query and key weights produces unstructured attention. Right, spatial impulse filters specify target attention maps used to solve for the weights."></a>
+</p>
 
-The upstream `timm` code included in this repository retains its original [Apache-2.0 license](pytorch-image-models-1.0.22/LICENSE).
+## Implementation
 
-Our code is based on the `timm` framework, which can be downloaded from [here](http://github.com/rwightman/pytorch-image-models). We test our code on v1.0.22, but it should also work on other versions.
+[`vision_transformer.py`](pytorch-image-models-1.0.22/timm/models/vision_transformer.py) · [Original code diff](https://github.com/osiriszjq/structured_initialization/commit/7cd02f1a12d1d40a5cc4a589dff2bd46c62f5a2c) · [Upstream `timm`](http://github.com/rwightman/pytorch-image-models)
 
-The implementation of our method can be found in `vision_transformer.py`, which is in [this commit](https://github.com/osiriszjq/structured_initialization/commit/7cd02f1a12d1d40a5cc4a589dff2bd46c62f5a2c).
+We tested the official implementation with `timm` 1.0.22. The bundled code retains its [Apache-2.0 license](pytorch-image-models-1.0.22/LICENSE).
 
-🔎 For previous version without using `timm` framework, please check out [this repository](https://github.com/osiriszjq/impulse_init), which also contains a colab of our motivation.
+The [2024 preprint repository](https://github.com/osiriszjq/impulse_init) includes a [Colab notebook](https://colab.research.google.com/github/osiriszjq/impulse_init/blob/main/Impulse_Initialization.ipynb) illustrating the idea behind impulse initialization.
 
-## Usage
+## Training
 
-Run the following command under `pytorch-image-models-1.0.22` folder.
+Run from [`pytorch-image-models-1.0.22/`](pytorch-image-models-1.0.22/). Replace `[initialization/method]` with `impulse`, `default`, or `mimetic`. Join the lines in each command with spaces before running it.
 
-### ImageNet-1K
+<details>
+<summary><strong>ImageNet-1K</strong> · ViT-Base/16 · 16 GPUs</summary>
+
+Replace `[/path/to/your/ImageNet-1k]` with the ImageNet-1K dataset root.
 
 ```
 torchrun --nproc_per_node=16 train.py [/path/to/your/ImageNet-1k]
@@ -66,9 +76,12 @@ torchrun --nproc_per_node=16 train.py [/path/to/your/ImageNet-1k]
     --pin-mem
 ```
 
-You can replace `[initialization/method]` with `default`, `mimetic` or `impulse`. Remember to set `[/path/to/your/ImageNet-1k]`.
+</details>
 
-### Small Datasets
+<details>
+<summary><strong>Small Datasets</strong> · ViT-Tiny/16 · 8 GPUs</summary>
+
+Set `[/path/to/your/data/folder]`, `[dataset/name]`, and `[num/classes]`. For CIFAR-10, use `--dataset torch/CIFAR10` and `--num-classes 10`.
 
 ```
 torchrun --nproc_per_node=8 train.py [/path/to/your/data/folder]
@@ -107,10 +120,10 @@ torchrun --nproc_per_node=8 train.py [/path/to/your/data/folder]
     --pin-mem
 ```
 
-You need to set `[/path/to/your/data/folder]` and choose the dataset you want to replace `[dataset/name]`, like `torch/CIFAR10`. Remember to set `[num/classes]`. You can replace `[initialization/method]` with `default`, `mimetic` or `impulse`.
-
+</details>
 
 ## Citation
+
 ```
 @inproceedings{NEURIPS2025_bfb18774,
  author = {Zheng, Jianqiao and Li, Xueqian and Saratchandran, Hemanth and Lucey, Simon},
